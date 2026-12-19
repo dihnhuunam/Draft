@@ -1,0 +1,39 @@
+BasedOnStyle: Microsoft
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+IndentCaseLabels: true
+NamespaceIndentation: None
+
+# Line length
+ColumnLimit: 80
+
+# Braces
+BreakBeforeBraces: Allman
+InsertBraces: true
+
+# Pointer and reference
+DerivePointerAlignment: false
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# Short statements
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+
+# Spacing
+SpaceBeforeParens: ControlStatements
+
+# Includes
+SortIncludes: true
+
+# Comments
+ReflowComments: true
+
+# Empty lines
+MaxEmptyLinesToKeep: 1
