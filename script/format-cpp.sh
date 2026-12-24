@@ -27,6 +27,7 @@ IGNORE_PATHS=(
     "build"
     "cmake"
     "thirdparty"
+    "src/thirdparty"
     "out"
     ".qtcreator"
 )
