@@ -10,6 +10,7 @@ qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(appDraft
     src/main.cpp
+    src/domain/waveform.h
 )
 
 target_compile_features(appDraft PRIVATE cxx_std_17)

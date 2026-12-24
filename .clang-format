@@ -9,7 +9,7 @@ IndentCaseLabels: true
 NamespaceIndentation: None
 
 # Line length
-ColumnLimit: 80
+ColumnLimit: 120
 
 # Braces
 BreakBeforeBraces: Allman
