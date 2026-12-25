@@ -1,90 +1,72 @@
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls.Basic
-
 
 ApplicationWindow {
     id: window
-    width: 640
-    height: 480
-    minimumWidth: 200
-    minimumHeight: 250
+    width: 1280
+    height: 960
+    minimumWidth: 800
+    minimumHeight: 600
     visible: true
-    title: qsTr("Hello World")
-    property bool lightMode: Application.styleHints.colorScheme === Qt.Light
-    property color reallyDark: "#1f1f1f"
-    property color dark: "#262626"
-    property color reallyLight: "#e7e7e7"
-    property color light: "#e0e0e0"
+    title: qsTr("Waveform")
+    color: Theme.divider
+    palette: Theme.controls
+    font.family: Theme.fontFamily
+    font.pixelSize: Theme.textSize
 
-    GridLayout {
-        id: grid
-        columns: width < 400 ? 1 : 2
-        rowSpacing: 0
-        columnSpacing: 0
-        anchors.fill: parent
+    ActionGroup { id: themeActions }
 
-        Rectangle {
-            id: rectangle1
-            color: window.lightMode ? window.reallyLight : window.reallyDark
-            Layout.fillHeight: true
-            Layout.fillWidth: true
-
-            ColumnLayout {
-                anchors.fill: parent
-                Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
-
-                Label {
-                    id: text1
-                    color: window.lightMode ? window.dark : window.light
-                    font.pixelSize: 120
-                    fontSizeMode: Text.Fit
-                    text: qsTr("Hello World")
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    Layout.margins: 16
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
+    menuBar: CustomMenuBar {
+        CustomMenu {
+            title: qsTr("File")
+            Action {
+                text: qsTr("Exit")
+                icon.source: "qrc:/asset/logout.svg"
+                onTriggered: window.close()
             }
         }
-
-        Rectangle {
-            id: rectangle2
-            color: window.lightMode ? window.light : window.dark
-            Layout.fillHeight: true
-            Layout.fillWidth: true
-
-            ColumnLayout {
-                anchors.fill: parent
-                Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
-
-                Button {
-                    id: button1
-                    text: window.lightMode ? qsTr("\u263D  Dark mode")
-                                           : qsTr("\u263C  Light mode")
-                    Layout.bottomMargin: 16
-                    Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
-
-                    contentItem: Text {
-                        text: button1.text
-                        color: window.lightMode ? window.light : window.dark
-                        font: button1.font
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-
-                    background: Rectangle {
-                        implicitWidth: 120
-                        implicitHeight: 36
-                        radius: 8
-                        color: window.lightMode ? window.dark : window.light
-                    }
-
-                    onClicked: window.lightMode = !window.lightMode
-                }
+        CustomMenu {
+            title: qsTr("View")
+            Action {
+                text: qsTr("Light mode")
+                icon.source: "qrc:/asset/sun.svg"
+                ActionGroup.group: themeActions
+                checkable: true
+                checked: !Theme.darkMode
+                onTriggered: Theme.darkMode = false
             }
+            Action {
+                text: qsTr("Dark mode")
+                icon.source: "qrc:/asset/moon.svg"
+                ActionGroup.group: themeActions
+                checkable: true
+                checked: Theme.darkMode
+                onTriggered: Theme.darkMode = true
+            }
+        }
+        CustomMenu {
+            title: qsTr("Tool")
+            Action {
+                text: connectionPanel.title
+                icon.source: "qrc:/asset/plug.svg"
+                onTriggered: connectionPanel.open()
+            }
+            Action {
+                text: qsTr("Debug")
+                icon.source: "qrc:/asset/bug.svg"
+            }
+        }
+        CustomMenu {
+            title: qsTr("Help")
+            enabled: count > 0
         }
     }
 
+    ConnectionPanel { id: connectionPanel }
+
+    StackView {
+        id: stackView
+        anchors.fill: parent
+        initialItem: WaveformPage {}
+    }
 }

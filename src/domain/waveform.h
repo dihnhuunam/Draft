@@ -1,6 +1,23 @@
 #pragma once
 
-#include <string>
+#include <variant>
+
+enum class WaveformType
+{
+    Rectangular,
+    LFM,
+    SteppedFM,
+    PhasedCode,
+    FMCW
+};
+
+enum class Channel
+{
+    Tx1,
+    Tx2,
+    Tx3,
+    Tx4
+};
 
 enum class SweepDirectionType
 {
@@ -32,6 +49,7 @@ enum class CodeType
 */
 struct PulseWaveform
 {
+    Channel channel{Channel::Tx1};
     double sample_rate{1e6};                 // Hz
     double pulse_repitition_interval{10e-5}; // s
     double pulse_repitition_frequency{10e3}; // Hz
@@ -71,9 +89,12 @@ struct PhasedCode : public PulseWaveform
 */
 struct FMCW
 {
+    Channel channel{Channel::Tx1};
     double sweep_time{10e-4};                                      // s
     double sweep_bandwidth{1e5};                                   // Hz
     SweepDirectionType sweep_direction{SweepDirectionType::Up};    // N/A
     SweepIntervalType sweep_interval{SweepIntervalType::Positive}; // N/A
-    int num_sweeps{};                                              // N/A
+    int num_sweeps{1};                                             // N/A
 };
+
+using Waveform = std::variant<Rectangular, LFM, SteppedFM, PhasedCode, FMCW>;
